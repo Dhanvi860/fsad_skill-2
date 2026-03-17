@@ -16,15 +16,19 @@ public class InventoryProjectApplication {
 	}
 
 	@Bean
-	CommandLineRunner run(ProductRepository repo) {
-		return args -> {
+	CommandLineRunner run(ProductRepository repo){
+	    return args -> {
 
-			// Insert sample products
-			repo.save(new Product("Laptop","Electronics",55000,5));
-			repo.save(new Product("Mobile","Electronics",25000,10));
-			repo.save(new Product("Mouse","Accessories",500,25));
+	        repo.save(new Product("Laptop","Electronics",55000,5));
+	        repo.save(new Product("Mobile","Electronics",25000,10));
+	        repo.save(new Product("Mouse","Accessories",500,25));
+	        repo.save(new Product("Keyboard","Accessories",1500,15));
+	        repo.save(new Product("Monitor","Electronics",12000,6));
+	        repo.save(new Product("Printer","Electronics",8000,4));
+	        repo.save(new Product("USB","Accessories",300,30));
+	        repo.save(new Product("Tablet","Electronics",20000,7));
 
-			System.out.println("Sample products inserted successfully!");
+	    
 
 		};
 	}

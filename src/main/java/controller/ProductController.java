@@ -1,58 +1,48 @@
 package controller;
 
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import entity.Product;
-import repository.ProductRepository;
+import service.ProductService;
 
 @RestController
-@RequestMapping("/products")
+@RequestMapping("/hql")
 public class ProductController {
 
     @Autowired
-    ProductRepository repo;
+    private ProductService service;
 
-    // Insert product
-    @PostMapping("/add")
-    public Product addProduct(@RequestBody Product product) {
-        return repo.save(product);
+    // Sort products by price ascending
+    @GetMapping("/priceasc")
+    public List<Product> getPriceAscending() {
+        return service.sortPriceAsc();
     }
 
-    // Get all products
-    @GetMapping("/all")
-    public List<Product> getAllProducts() {
-        return repo.findAll();
+    // Sort products by price descending
+    @GetMapping("/pricedesc")
+    public List<Product> getPriceDescending() {
+        return service.sortPriceDesc();
     }
 
-    // Get product by ID
-    @GetMapping("/{id}")
-    public Product getProduct(@PathVariable Long id) {
-        return repo.findById(id).orElse(null);
+    // Sort products by quantity (highest first)
+    @GetMapping("/quantity")
+    public List<Product> getQuantitySorted() {
+        return service.sortQuantity();
     }
 
-    // Update product
-    @PutMapping("/update/{id}")
-    public Product updateProduct(@PathVariable Long id, @RequestBody Product product) {
-
-        Product p = repo.findById(id).orElse(null);
-
-        if (p != null) {
-            p.setPrice(product.getPrice());
-            p.setQuantity(product.getQuantity());
-            repo.save(p);
-        }
-
-        return p;
+    // Pagination - first 3 products
+    @GetMapping("/first3")
+    public List<Product> getFirstThree() {
+        return service.firstThree();
     }
 
-    // Delete product
-    @DeleteMapping("/delete/{id}")
-    public String deleteProduct(@PathVariable Long id) {
-
-        repo.deleteById(id);
-
-        return "Product deleted successfully";
+    // Pagination - next 3 products
+    @GetMapping("/next3")
+    public List<Product> getNextThree() {
+        return service.firstThree();
     }
+
 }
